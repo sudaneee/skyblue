@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block meta_title %}Products | {{ site_config.company_name }}{% endblock %}
+
+{% block content %}
+<section class="section bg-white">
+  <div class="container">
+    <div class="section-heading mx-auto text-center mb-5 fade-in-up">
+      <span class="eyebrow">Our Products</span>
+      <h1>Products Built by Skyblue Technology</h1>
+    </div>
+    <div class="row g-4">
+      {% for product in products %}
+        <div class="col-md-6 col-lg-4 fade-in-up">
+          {% include "components/card_product.html" with product=product %}
+        </div>
+      {% empty %}
+        <p class="text-muted text-center">Products will be listed here soon.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

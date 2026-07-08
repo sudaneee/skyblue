@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block meta_title %}{{ service.meta_title|default:service.title }} | {{ site_config.company_name }}{% endblock %}
+{% block meta_description %}{{ service.meta_description|default:service.short_description }}{% endblock %}
+
+{% block content %}
+
+<section class="hero-section {% if service.banner_image %}has-bg-image{% else %}mesh-bg{% endif %}"
+         {% if service.banner_image %}style="background-image:url('{{ service.banner_image.url }}');"{% endif %}>
+  <div class="container text-center">
+    <div class="feature-icon mx-auto mb-3" style="background:rgba(255,255,255,.15);color:#fff;">
+      <i class="bi {{ service.icon }}" aria-hidden="true"></i>
+    </div>
+    <h1 class="mb-2">{{ service.title }}</h1>
+    <p class="lead">{{ service.short_description }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 fade-in-up">
+        {{ service.full_description|safe }}
+      </div>
+    </div>
+
+    {% if service.gallery.all %}
+      <div class="row g-3 mt-4 justify-content-center">
+        {% for image in service.gallery.all %}
+          <div class="col-md-4 fade-in-up">
+            <img src="{{ image.image.url }}" alt="{{ image.caption|default:service.title }}" class="img-fluid rounded-4 shadow-sm">
+            {% if image.caption %}<p class="text-muted small mt-2">{{ image.caption }}</p>{% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="text-center mt-5 fade-in-up">
+      <a href="{% url 'services:service_list' %}" class="btn btn-outline-primary rounded-pill px-4">← Back to All Services</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

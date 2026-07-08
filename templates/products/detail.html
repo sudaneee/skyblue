@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block meta_title %}{{ product.meta_title|default:product.name }} | {{ site_config.company_name }}{% endblock %}
+{% block meta_description %}{{ product.meta_description|default:product.short_description }}{% endblock %}
+
+{% block structured_data %}<script type="application/ld+json">{{ product_schema_json|safe }}</script>{% endblock %}
+
+{% block content %}
+
+<section class="hero-section mesh-bg">
+  <div class="container text-center">
+    {% if product.logo %}
+      <img src="{{ product.logo.url }}" alt="{{ product.name }}" style="max-height:64px;" class="mb-3">
+    {% endif %}
+    <span class="status-badge status-{{ product.status }} mb-3">{{ product.get_status_display }}</span>
+    <h1 class="mt-2 mb-2">{{ product.name }}</h1>
+    <p class="lead">{{ product.short_description }}</p>
+    <a href="mailto:{{ site_config.email }}" class="btn btn-light rounded-pill px-4 mt-2">Contact Us About {{ product.name }}</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 fade-in-up">
+        {{ product.full_description|safe }}
+      </div>
+    </div>
+
+    {% if product.features.all %}
+      <div class="section-heading mx-auto text-center my-5 fade-in-up">
+        <span class="eyebrow">Features</span>
+        <h2>What {{ product.name }} Does</h2>
+      </div>
+      <div class="row g-4">
+        {% for feature in product.features.all %}
+          <div class="col-md-6 col-lg-4 fade-in-up">
+            <div class="feature-card h-100">
+              <div class="feature-icon"><i class="bi {{ feature.icon }}" aria-hidden="true"></i></div>
+              <h5>{{ feature.title }}</h5>
+              {% if feature.description %}<p class="text-muted mb-0">{{ feature.description }}</p>{% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if product.benefits.all %}
+      <div class="section-heading mx-auto text-center my-5 fade-in-up">
+        <span class="eyebrow">Benefits</span>
+        <h2>Why It Matters</h2>
+      </div>
+      <div class="row g-4">
+        {% for benefit in product.benefits.all %}
+          <div class="col-md-6 col-lg-4 fade-in-up">
+            <div class="feature-card h-100">
+              <div class="feature-icon"><i class="bi {{ benefit.icon }}" aria-hidden="true"></i></div>
+              <h5>{{ benefit.title }}</h5>
+              {% if benefit.description %}<p class="text-muted mb-0">{{ benefit.description }}</p>{% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if product.screenshots.all %}
+      <div class="row g-3 mt-5 justify-content-center">
+        {% for screenshot in product.screenshots.all %}
+          <div class="col-md-4 fade-in-up">
+            <img src="{{ screenshot.image.url }}" alt="{{ screenshot.caption|default:product.name }}" class="img-fluid rounded-4 shadow-sm">
+            {% if screenshot.caption %}<p class="text-muted small mt-2">{{ screenshot.caption }}</p>{% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="text-center mt-5 fade-in-up">
+      <a href="{% url 'products:product_list' %}" class="btn btn-outline-primary rounded-pill px-4">← Back to All Products</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

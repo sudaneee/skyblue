@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block meta_title %}FAQs | {{ site_config.company_name }}{% endblock %}
+
+{% block content %}
+<section class="section bg-white">
+  <div class="container">
+    <div class="section-heading mx-auto text-center mb-5 fade-in-up">
+      <span class="eyebrow">Got Questions?</span>
+      <h1>Frequently Asked Questions</h1>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        {% for category, faqs in grouped_faqs %}
+          <h5 class="mt-4 mb-3 fade-in-up">{{ category }}</h5>
+          <div class="accordion mb-4 fade-in-up" id="faq-accordion-{{ forloop.counter }}">
+            {% for faq in faqs %}
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button {% if not forloop.first %}collapsed{% endif %}" type="button" data-bs-toggle="collapse" data-bs-target="#faq-{{ faq.id }}">
+                    {{ faq.question }}
+                  </button>
+                </h2>
+                <div id="faq-{{ faq.id }}" class="accordion-collapse collapse {% if forloop.first %}show{% endif %}" data-bs-parent="#faq-accordion-{{ forloop.parentloop.counter }}">
+                  <div class="accordion-body text-muted">{{ faq.answer|linebreaks }}</div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% empty %}
+          <p class="text-muted text-center">No FAQs published yet — check back soon.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

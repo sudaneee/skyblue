@@ -1,0 +1,19 @@
+{% comment %}
+Usage: {% include "components/card_project.html" with project=project %}
+{% endcomment %}
+<a href="{{ project.get_absolute_url }}" class="d-block h-100 text-decoration-none">
+  <div class="project-card h-100">
+    {% if project.featured_image %}
+      <img src="{{ project.featured_image.url }}" alt="{{ project.title }}" class="project-card-image">
+    {% else %}
+      <div class="project-card-image project-card-image-placeholder">
+        <i class="bi bi-kanban fs-1" aria-hidden="true"></i>
+      </div>
+    {% endif %}
+    <div class="p-4">
+      {% if project.category %}<span class="eyebrow">{{ project.category.name }}</span>{% endif %}
+      <h5 class="text-body mt-1">{{ project.title }}</h5>
+      {% if project.client %}<p class="text-muted small mb-0">{{ project.client }}</p>{% endif %}
+    </div>
+  </div>
+</a>

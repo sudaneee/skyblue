@@ -1,0 +1,419 @@
+/* Skyblue Technology — design system
+   Color palette + typography are CSS variables so brand updates are a
+   one-file change. Bootstrap 5.3 reads many of its own component colors
+   from --bs-* variables, so overriding those here re-themes buttons/links
+   without recompiling Bootstrap's Sass. */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Brand palette — vibrant tech-blue */
+  --sb-primary: #0B5FFF;
+  --sb-primary-dark: #0A1F44;
+  --sb-accent: #00C2A8;
+  --sb-accent-2: #7C3AED;
+  --sb-bg-muted: #F7F9FC;
+  --sb-text: #101828;
+  --sb-text-muted: #475467;
+
+  --sb-gradient-brand: linear-gradient(135deg, var(--sb-primary) 0%, var(--sb-accent-2) 100%);
+  --sb-gradient-dark-mesh: linear-gradient(135deg, var(--sb-primary-dark) 0%, var(--sb-primary) 55%, var(--sb-accent-2) 100%);
+
+  /* Re-theme Bootstrap to the brand palette */
+  --bs-primary: var(--sb-primary);
+  --bs-primary-rgb: 11, 95, 255;
+  --bs-link-color: var(--sb-primary);
+  --bs-link-hover-color: var(--sb-primary-dark);
+  --bs-body-font-family: 'Plus Jakarta Sans', sans-serif;
+  --bs-body-color: var(--sb-text);
+}
+
+body {
+  font-family: var(--bs-body-font-family);
+  color: var(--sb-text);
+  overflow-x: hidden;
+}
+
+/* Skip-to-content link — hidden until keyboard-focused */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 0;
+  z-index: 2000;
+  padding: .75rem 1.25rem;
+  background: var(--sb-primary-dark);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 0 0 .5rem 0;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 800;
+  color: var(--sb-primary-dark);
+  letter-spacing: -.02em;
+}
+
+h1 { font-size: clamp(2.25rem, 4vw + 1rem, 3.75rem); }
+h2 { font-size: clamp(1.75rem, 2vw + 1rem, 2.5rem); }
+
+a {
+  color: var(--sb-primary);
+}
+
+.btn {
+  font-weight: 600;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--sb-primary);
+  --bs-btn-border-color: var(--sb-primary);
+  --bs-btn-hover-bg: var(--sb-primary-dark);
+  --bs-btn-hover-border-color: var(--sb-primary-dark);
+  --bs-btn-active-bg: var(--sb-primary-dark);
+  --bs-btn-active-border-color: var(--sb-primary-dark);
+  background: var(--sb-gradient-brand);
+  border: none;
+  box-shadow: 0 .5rem 1.5rem rgba(124, 58, 237, .25);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.btn-primary:hover, .btn-primary:focus {
+  background: var(--sb-gradient-brand);
+  transform: translateY(-2px);
+  box-shadow: 0 .75rem 2rem rgba(124, 58, 237, .35);
+}
+
+.btn-outline-light:hover {
+  color: var(--sb-primary-dark);
+}
+
+/* Layout rhythm */
+.section {
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+}
+
+.section-heading {
+  max-width: 640px;
+}
+
+.section-heading .eyebrow {
+  background: var(--sb-gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-size: .8rem;
+}
+
+/* Animated gradient mesh — shared by hero + CTA + stats sections */
+@keyframes meshDrift {
+  0%, 100% { background-position: 0% 0%, 100% 0%, 50% 100%, 0% 0%; }
+  50% { background-position: 15% 15%, 85% 15%, 40% 85%, 100% 100%; }
+}
+
+.mesh-bg {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(124, 58, 237, .45), transparent 42%),
+    radial-gradient(circle at 85% 25%, rgba(0, 194, 168, .35), transparent 45%),
+    radial-gradient(circle at 45% 85%, rgba(11, 95, 255, .4), transparent 50%),
+    var(--sb-gradient-dark-mesh);
+  background-size: 180% 180%;
+  animation: meshDrift 18s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mesh-bg {
+    animation: none;
+  }
+}
+
+/* Hero */
+.hero-section {
+  color: #fff;
+  padding-top: 7rem;
+  padding-bottom: 7rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section.has-bg-image {
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-section.has-bg-image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(10, 31, 68, .92) 0%, rgba(11, 95, 255, .78) 100%);
+}
+
+.hero-section .container {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-section h1 {
+  color: #fff;
+}
+
+.hero-section p.lead {
+  color: rgba(255, 255, 255, .85);
+  font-size: 1.15rem;
+}
+
+/* Feature / "Why Choose Us" / Industry cards */
+.feature-card {
+  background: #fff;
+  border: 1px solid rgba(10, 31, 68, .08);
+  border-radius: 1.25rem;
+  padding: 2rem;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.feature-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--sb-gradient-brand);
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 1.5rem 3rem rgba(76, 29, 149, .14);
+  border-color: transparent;
+}
+
+.feature-card:hover::before {
+  opacity: 1;
+}
+
+.feature-card .feature-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 1rem;
+  background: var(--sb-gradient-brand);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 .5rem 1.25rem rgba(76, 29, 149, .25);
+}
+
+/* Leadership / team cards */
+.team-card-photo {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 .75rem 2rem rgba(76, 29, 149, .18);
+}
+
+.team-card-photo-placeholder {
+  background: var(--sb-gradient-brand);
+  color: #fff;
+}
+
+/* Portfolio / projects */
+.project-card {
+  background: #fff;
+  border: 1px solid rgba(10, 31, 68, .08);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 1.5rem 3rem rgba(76, 29, 149, .14);
+}
+
+.project-card-image {
+  width: 100%;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  display: block;
+}
+
+.project-card-image-placeholder {
+  background: var(--sb-gradient-brand);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Products */
+.product-spotlight {
+  background: #fff;
+  border: 1px solid rgba(10, 31, 68, .08);
+  border-radius: 1.5rem;
+  padding: 3rem;
+  box-shadow: 0 1.5rem 3.5rem rgba(76, 29, 149, .1);
+}
+
+.product-logo-placeholder {
+  width: 72px;
+  height: 72px;
+  border-radius: 1.1rem;
+  background: var(--sb-gradient-brand);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  box-shadow: 0 .5rem 1.25rem rgba(76, 29, 149, .25);
+}
+
+.status-badge {
+  display: inline-block;
+  padding: .3rem .85rem;
+  border-radius: 50rem;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.status-badge.status-coming_soon {
+  background: rgba(0, 194, 168, .12);
+  color: #00806e;
+}
+
+.status-badge.status-beta {
+  background: rgba(255, 193, 7, .15);
+  color: #8a6100;
+}
+
+.status-badge.status-live {
+  background: rgba(25, 135, 84, .12);
+  color: #146c43;
+}
+
+/* Stats — glass cards over an animated gradient mesh */
+.stats-section {
+  color: #fff;
+  position: relative;
+}
+
+.stat-glass-card {
+  background: rgba(255, 255, 255, .1);
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 1.25rem;
+  padding: 2rem 1rem;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  height: 100%;
+}
+
+.stat-value {
+  font-size: 2.75rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ffffff 0%, #C7D2FE 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.stats-section .text-muted {
+  color: rgba(255, 255, 255, .75) !important;
+}
+
+/* Trusted-by logo strip */
+.logo-strip-section {
+  background: var(--sb-bg-muted);
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+
+.logo-strip-item img {
+  max-height: 40px;
+  max-width: 140px;
+  object-fit: contain;
+  filter: grayscale(100%);
+  opacity: .6;
+  transition: filter .2s ease, opacity .2s ease;
+}
+
+.logo-strip-item img:hover {
+  filter: grayscale(0%);
+  opacity: 1;
+}
+
+/* Testimonials */
+.testimonial-card {
+  background: #fff;
+  border: 1px solid rgba(10, 31, 68, .08);
+  border-radius: 1.25rem;
+  padding: 2rem;
+  height: 100%;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 1.5rem 3rem rgba(76, 29, 149, .12);
+}
+
+.testimonial-card .stars {
+  color: #f5a623;
+  letter-spacing: .1rem;
+}
+
+.testimonial-author-photo {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.testimonial-author-photo-placeholder {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--sb-gradient-brand);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Scroll-reveal animation */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+
+.fade-in-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in-up {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

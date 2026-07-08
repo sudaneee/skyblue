@@ -1,0 +1,47 @@
+<footer class="bg-dark text-light pt-5 pb-4 mt-auto">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-lg-4">
+        <h5 class="fw-bold mb-3">{{ site_config.company_name }}</h5>
+        <p class="text-secondary">{{ site_config.footer_about_text|default:site_config.short_description }}</p>
+        <div class="d-flex gap-3 mt-3">
+          {% if site_config.facebook_url %}<a class="text-light" href="{{ site_config.facebook_url }}">Facebook</a>{% endif %}
+          {% if site_config.twitter_url %}<a class="text-light" href="{{ site_config.twitter_url }}">Twitter</a>{% endif %}
+          {% if site_config.linkedin_url %}<a class="text-light" href="{{ site_config.linkedin_url }}">LinkedIn</a>{% endif %}
+          {% if site_config.instagram_url %}<a class="text-light" href="{{ site_config.instagram_url }}">Instagram</a>{% endif %}
+        </div>
+      </div>
+      <div class="col-lg-2 col-6">
+        <h6 class="fw-bold mb-3">Company</h6>
+        <ul class="list-unstyled">
+          <li><a class="text-secondary text-decoration-none" href="{% url 'home' %}#about">About Us</a></li>
+          <li><a class="text-secondary text-decoration-none" href="{% url 'home' %}#leadership">Leadership</a></li>
+          <li><a class="text-secondary text-decoration-none" href="{% url 'careers:job_list' %}">Careers</a></li>
+          <li><a class="text-secondary text-decoration-none" href="{% url 'faq:faq_list' %}">FAQs</a></li>
+          <li><a class="text-secondary text-decoration-none" href="{% url 'blog:post_list' %}">Blog</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-6">
+        <h6 class="fw-bold mb-3">Solutions</h6>
+        <ul class="list-unstyled">
+          <li><a class="text-secondary text-decoration-none" href="{% url 'services:service_list' %}">Services</a></li>
+          <li><a class="text-secondary text-decoration-none" href="{% url 'products:product_list' %}">Products</a></li>
+          <li><a class="text-secondary text-decoration-none" href="{% url 'portfolio:project_list' %}">Portfolio</a></li>
+          <li><a class="text-secondary text-decoration-none" href="{% url 'resources:resource_list' %}">Resources</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h6 class="fw-bold mb-3">Contact</h6>
+        <ul class="list-unstyled text-secondary">
+          <li>{{ site_config.address }}</li>
+          <li><a class="text-secondary text-decoration-none" href="mailto:{{ site_config.email }}">{{ site_config.email }}</a></li>
+          {% if site_config.phone %}<li>{{ site_config.phone }}</li>{% endif %}
+        </ul>
+      </div>
+    </div>
+    <hr class="border-secondary mt-4">
+    <p class="text-secondary text-center small mb-0">
+      {{ site_config.copyright_text|default:"© 2026 Skyblue Technology. All rights reserved." }}
+    </p>
+  </div>
+</footer>

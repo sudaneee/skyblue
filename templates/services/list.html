@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block meta_title %}Services | {{ site_config.company_name }}{% endblock %}
+
+{% block content %}
+<section class="section bg-white">
+  <div class="container">
+    <div class="section-heading mx-auto text-center mb-5 fade-in-up">
+      <span class="eyebrow">What We Do</span>
+      <h1>Our Services</h1>
+    </div>
+    <div class="row g-4">
+      {% for service in services %}
+        <div class="col-md-6 col-lg-4 fade-in-up">
+          {% include "components/card_service.html" with service=service %}
+        </div>
+      {% empty %}
+        <p class="text-muted text-center">Services will be listed here soon.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block meta_title %}Resources | {{ site_config.company_name }}{% endblock %}
+
+{% block content %}
+<section class="section bg-white">
+  <div class="container">
+    <div class="section-heading mx-auto text-center mb-5 fade-in-up">
+      <span class="eyebrow">Downloads</span>
+      <h1>Resources</h1>
+    </div>
+
+    <div class="row g-4">
+      {% for resource in resources %}
+        <div class="col-md-6 col-lg-4 fade-in-up">
+          <div class="feature-card h-100 d-flex flex-column">
+            <div class="feature-icon"><i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i></div>
+            {% if resource.category %}<span class="eyebrow">{{ resource.category }}</span>{% endif %}
+            <h5 class="mt-1">{{ resource.title }}</h5>
+            {% if resource.description %}<p class="text-muted flex-grow-1">{{ resource.description }}</p>{% endif %}
+            <a href="{{ resource.file.url }}" class="btn btn-outline-primary rounded-pill mt-2" download>Download</a>
+          </div>
+        </div>
+      {% empty %}
+        <p class="text-muted text-center">No resources published yet — check back soon.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

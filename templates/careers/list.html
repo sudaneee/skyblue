@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block meta_title %}Careers | {{ site_config.company_name }}{% endblock %}
+
+{% block content %}
+<section class="section bg-white">
+  <div class="container">
+    <div class="section-heading mx-auto text-center mb-5 fade-in-up">
+      <span class="eyebrow">Join Us</span>
+      <h1>Careers at {{ site_config.company_name }}</h1>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        {% for job in jobs %}
+          <a href="{{ job.get_absolute_url }}" class="text-decoration-none fade-in-up">
+            <div class="feature-card d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+              <div>
+                <h5 class="text-body mb-1">{{ job.title }}</h5>
+                <p class="text-muted small mb-0">
+                  {{ job.get_employment_type_display }} · {{ job.location }}
+                  {% if job.department %} · {{ job.department }}{% endif %}
+                </p>
+              </div>
+              <span class="btn btn-outline-primary btn-sm rounded-pill">View Role</span>
+            </div>
+          </a>
+        {% empty %}
+          <p class="text-muted text-center">There are no open positions right now — check back soon, or send your CV to <a href="mailto:{{ site_config.email }}">{{ site_config.email }}</a>.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

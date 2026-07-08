@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block meta_title %}{{ project.meta_title|default:project.title }} | {{ site_config.company_name }}{% endblock %}
+{% block meta_description %}{{ project.meta_description }}{% endblock %}
+
+{% block content %}
+
+<section class="hero-section {% if project.featured_image %}has-bg-image{% else %}mesh-bg{% endif %}"
+         {% if project.featured_image %}style="background-image:url('{{ project.featured_image.url }}');"{% endif %}>
+  <div class="container text-center">
+    {% if project.category %}<span class="status-badge status-live mb-2">{{ project.category.name }}</span>{% endif %}
+    <h1 class="mt-2 mb-2">{{ project.title }}</h1>
+    {% if project.client %}<p class="lead">{{ project.client }}</p>{% endif %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row gy-5">
+      <div class="col-lg-8 fade-in-up">
+        {{ project.description|safe }}
+
+        {% if project.gallery.all %}
+          <div class="row g-3 mt-4">
+            {% for image in project.gallery.all %}
+              <div class="col-md-6">
+                <img src="{{ image.image.url }}" alt="{{ image.caption|default:project.title }}" class="img-fluid rounded-4 shadow-sm">
+                {% if image.caption %}<p class="text-muted small mt-2">{{ image.caption }}</p>{% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+      <div class="col-lg-4 fade-in-up">
+        <div class="feature-card">
+          <h6 class="text-uppercase text-muted small mb-3">Project Details</h6>
+          {% if project.client %}
+            <p class="mb-2"><strong>Client:</strong> {{ project.client }}</p>
+          {% endif %}
+          {% if project.category %}
+            <p class="mb-2"><strong>Category:</strong> {{ project.category.name }}</p>
+          {% endif %}
+          {% if project.completion_date %}
+            <p class="mb-2"><strong>Completed:</strong> {{ project.completion_date|date:"F Y" }}</p>
+          {% endif %}
+          {% if project.technologies.all %}
+            <p class="mb-2"><strong>Technologies:</strong>
+              {% for tech in project.technologies.all %}{{ tech.name }}{% if not forloop.last %}, {% endif %}{% endfor %}
+            </p>
+          {% endif %}
+          {% if project.project_url %}
+            <a href="{{ project.project_url }}" class="btn btn-outline-primary rounded-pill w-100 mt-2" target="_blank" rel="noopener">Visit Project</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-5 fade-in-up">
+      <a href="{% url 'portfolio:project_list' %}" class="btn btn-outline-primary rounded-pill px-4">← Back to All Projects</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,299 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="hero-section {% if home.hero_background_image %}has-bg-image{% else %}mesh-bg{% endif %}"
+         {% if home.hero_background_image %}style="background-image:url('{{ home.hero_background_image.url }}');"{% endif %}>
+  <div class="container">
+    <div class="row justify-content-center text-center">
+      <div class="col-lg-8">
+        <h1 class="display-4 fw-bold mb-3">{{ home.hero_headline }}</h1>
+        <p class="lead mb-4">{{ home.hero_subtitle }}</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          {% if home.primary_cta_text %}
+            <a class="btn btn-primary btn-lg rounded-pill px-4" href="{{ home.primary_cta_url }}">{{ home.primary_cta_text }}</a>
+          {% endif %}
+          {% if home.secondary_cta_text %}
+            <a class="btn btn-outline-light btn-lg rounded-pill px-4" href="{{ home.secondary_cta_url }}">{{ home.secondary_cta_text }}</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Trusted By -->
+{% if clients or partners %}
+<section class="logo-strip-section">
+  <div class="container">
+    <p class="text-center text-muted small text-uppercase fw-semibold mb-4">Trusted By</p>
+    <div class="d-flex flex-wrap justify-content-center align-items-center gap-5">
+      {% for client in clients %}
+        <div class="logo-strip-item">
+          {% if client.website_url %}<a href="{{ client.website_url }}" target="_blank" rel="noopener">{% endif %}
+          <img src="{{ client.logo.url }}" alt="{{ client.name }}">
+          {% if client.website_url %}</a>{% endif %}
+        </div>
+      {% endfor %}
+      {% for partner in partners %}
+        <div class="logo-strip-item">
+          {% if partner.website_url %}<a href="{{ partner.website_url }}" target="_blank" rel="noopener">{% endif %}
+          <img src="{{ partner.logo.url }}" alt="{{ partner.name }}">
+          {% if partner.website_url %}</a>{% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- About -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6 fade-in-up">
+        {% if home.about_image %}
+          <img src="{{ home.about_image.url }}" alt="{{ home.about_heading }}" class="img-fluid rounded-4 shadow-sm">
+        {% else %}
+          <div class="rounded-4 bg-body-secondary d-flex align-items-center justify-content-center" style="aspect-ratio:4/3;">
+            <i class="bi bi-building fs-1 text-secondary" aria-hidden="true"></i>
+          </div>
+        {% endif %}
+      </div>
+      <div class="col-lg-6 fade-in-up">
+        <div class="section-heading mb-3">
+          <span class="eyebrow">About Us</span>
+          <h2>{{ home.about_heading }}</h2>
+        </div>
+        <div class="text-muted">{{ home.about_body|safe }}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Us -->
+{% if why_choose_us_features %}
+<section class="section bg-white" id="why-choose-us">
+  <div class="container">
+    <div class="section-heading mx-auto text-center mb-5 fade-in-up">
+      <span class="eyebrow">Why Skyblue</span>
+      <h2>{{ home.why_heading }}</h2>
+      {% if home.why_subtitle %}<p class="text-muted">{{ home.why_subtitle }}</p>{% endif %}
+    </div>
+    <div class="row g-4">
+      {% for feature in why_choose_us_features %}
+        <div class="col-md-6 col-lg-3 fade-in-up">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="bi {{ feature.icon }}" aria-hidden="true"></i>
+            </div>
+            <h5>{{ feature.title }}</h5>
+            <p class="text-muted mb-0">{{ feature.description }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Leadership -->
+{% if home.show_leadership and leaders %}
+<section class="section" id="leadership">
+  <div class="container">
+    <div class="section-heading mx-auto text-center mb-5 fade-in-up">
+      <span class="eyebrow">Our Leadership</span>
+      <h2>Meet the People Behind Skyblue Technology</h2>
+    </div>
+    <div class="row g-4 justify-content-center">
+      {% for leader in leaders %}
+        <div class="col-md-6 col-lg-4 fade-in-up">
+          {% include "components/card_team.html" with leader=leader %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Featured Products -->
+{% if home.show_products and featured_products %}
+<section class="section" id="products">
+  <div class="container">
+    <div class="section-heading mx-auto text-center mb-5 fade-in-up">
+      <span class="eyebrow">Our Flagship</span>
+      <h2>Featured Products</h2>
+    </div>
+    <div class="row g-4">
+      {% for product in featured_products %}
+        <div class="col-12 fade-in-up">
+          {% include "components/product_spotlight.html" with product=product %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Featured Projects -->
+{% if home.show_portfolio and featured_projects %}
+<section class="section bg-white" id="portfolio">
+  <div class="container">
+    <div class="section-heading mx-auto text-center mb-5 fade-in-up">
+      <span class="eyebrow">Our Work</span>
+      <h2>Featured Projects</h2>
+    </div>
+    <div class="row g-4">
+      {% for project in featured_projects %}
+        <div class="col-md-6 col-lg-4 fade-in-up">
+          {% include "components/card_project.html" with project=project %}
+        </div>
+      {% endfor %}
+    </div>
+    <div class="text-center mt-5 fade-in-up">
+      <a href="{% url 'portfolio:project_list' %}" class="btn btn-primary rounded-pill px-4">View Full Portfolio</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Services -->
+{% if home.show_services and services %}
+<section class="section bg-white" id="services">
+  <div class="container">
+    <div class="section-heading mx-auto text-center mb-5 fade-in-up">
+      <span class="eyebrow">What We Do</span>
+      <h2>Our Services</h2>
+    </div>
+    <div class="row g-4">
+      {% for service in services %}
+        <div class="col-md-6 col-lg-4 fade-in-up">
+          {% include "components/card_service.html" with service=service %}
+        </div>
+      {% endfor %}
+    </div>
+    <div class="text-center mt-5 fade-in-up">
+      <a href="{% url 'services:service_list' %}" class="btn btn-primary rounded-pill px-4">View All Services</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Industries -->
+{% if industries %}
+<section class="section" id="industries">
+  <div class="container">
+    <div class="section-heading mx-auto text-center mb-5 fade-in-up">
+      <span class="eyebrow">Who We Serve</span>
+      <h2>Industries</h2>
+    </div>
+    <div class="row g-4">
+      {% for industry in industries %}
+        <div class="col-md-6 col-lg-4 fade-in-up">
+          <div class="feature-card h-100">
+            <div class="feature-icon">
+              <i class="bi {{ industry.icon }}" aria-hidden="true"></i>
+            </div>
+            <h5>{{ industry.name }}</h5>
+            {% if industry.description %}<p class="text-muted mb-0">{{ industry.description }}</p>{% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Company Statistics -->
+{% if company_statistics %}
+<section class="section stats-section mesh-bg">
+  <div class="container">
+    {% if home.stats_heading %}
+      <h2 class="text-center text-white mb-5 fade-in-up">{{ home.stats_heading }}</h2>
+    {% endif %}
+    <div class="row g-4 text-center">
+      {% for stat in company_statistics %}
+        <div class="col-6 col-lg-3 fade-in-up">
+          <div class="stat-glass-card">
+            <div class="stat-value" data-count-to="{{ stat.value }}" data-suffix="{{ stat.suffix }}">0{{ stat.suffix }}</div>
+            <div class="text-muted">{{ stat.label }}</div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Testimonials -->
+{% if testimonials %}
+<section class="section bg-white" id="testimonials">
+  <div class="container">
+    <div class="section-heading mx-auto text-center mb-5 fade-in-up">
+      <span class="eyebrow">What Clients Say</span>
+      <h2>Testimonials</h2>
+    </div>
+    <div class="row g-4">
+      {% for testimonial in testimonials %}
+        <div class="col-md-6 col-lg-4 fade-in-up">
+          <div class="testimonial-card">
+            <div class="stars mb-3" aria-hidden="true">
+              {% for _ in testimonial.star_range %}<i class="bi bi-star-fill"></i>{% endfor %}
+            </div>
+            <span class="visually-hidden">Rated {{ testimonial.rating }} out of 5 stars</span>
+            <p class="mb-4">"{{ testimonial.quote }}"</p>
+            <div class="d-flex align-items-center gap-3">
+              {% if testimonial.photo %}
+                <img src="{{ testimonial.photo.url }}" alt="{{ testimonial.client_name }}" class="testimonial-author-photo">
+              {% else %}
+                <div class="testimonial-author-photo-placeholder"><i class="bi bi-person" aria-hidden="true"></i></div>
+              {% endif %}
+              <div>
+                <div class="fw-semibold">{{ testimonial.client_name }}</div>
+                <div class="text-muted small">
+                  {{ testimonial.client_position }}{% if testimonial.client_position and testimonial.client_company %}, {% endif %}{{ testimonial.client_company }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Latest Articles -->
+{% if latest_posts %}
+<section class="section" id="blog">
+  <div class="container">
+    <div class="section-heading mx-auto text-center mb-5 fade-in-up">
+      <span class="eyebrow">Insights</span>
+      <h2>Latest Articles</h2>
+    </div>
+    <div class="row g-4">
+      {% for post in latest_posts %}
+        <div class="col-md-6 col-lg-4 fade-in-up">
+          {% include "components/card_post.html" with post=post %}
+        </div>
+      {% endfor %}
+    </div>
+    <div class="text-center mt-5 fade-in-up">
+      <a href="{% url 'blog:post_list' %}" class="btn btn-primary rounded-pill px-4">Read More Articles</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Contact CTA -->
+<section class="hero-section mesh-bg" id="contact-cta">
+  <div class="container text-center">
+    <h2 class="mb-3">Ready to Build Something Great?</h2>
+    <p class="lead mb-4">Tell us about your project or organization — we'll get back to you shortly.</p>
+    <a href="{% url 'contact:contact' %}" class="btn btn-light btn-lg rounded-pill px-5">Contact Us</a>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,25 @@
+{% comment %}
+Usage: {% include "components/card_team.html" with leader=leader %}
+{% endcomment %}
+<div class="team-card text-center h-100">
+  {% if leader.photo %}
+    <img src="{{ leader.photo.url }}" alt="{{ leader.name }}" class="team-card-photo mb-3">
+  {% else %}
+    <div class="team-card-photo team-card-photo-placeholder mb-3 mx-auto">
+      <i class="bi bi-person fs-1" aria-hidden="true"></i>
+    </div>
+  {% endif %}
+  <h5 class="mb-1">{{ leader.name }}</h5>
+  <p class="text-primary fw-semibold mb-2">{{ leader.position }}</p>
+  {% if leader.specialization %}
+    <p class="text-muted small mb-2">{{ leader.specialization }}</p>
+  {% endif %}
+  <p class="text-muted">{{ leader.bio }}</p>
+  {% if leader.email or leader.linkedin_url or leader.twitter_url %}
+    <div class="d-flex justify-content-center gap-3 mt-2">
+      {% if leader.linkedin_url %}<a href="{{ leader.linkedin_url }}" class="text-secondary" aria-label="{{ leader.name }} on LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>{% endif %}
+      {% if leader.twitter_url %}<a href="{{ leader.twitter_url }}" class="text-secondary" aria-label="{{ leader.name }} on Twitter/X"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>{% endif %}
+      {% if leader.email %}<a href="mailto:{{ leader.email }}" class="text-secondary" aria-label="Email {{ leader.name }}"><i class="bi bi-envelope" aria-hidden="true"></i></a>{% endif %}
+    </div>
+  {% endif %}
+</div>

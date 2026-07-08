@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block meta_title %}Portfolio | {{ site_config.company_name }}{% endblock %}
+
+{% block content %}
+<section class="section bg-white">
+  <div class="container">
+    <div class="section-heading mx-auto text-center mb-5 fade-in-up">
+      <span class="eyebrow">Our Work</span>
+      <h1>Portfolio</h1>
+    </div>
+
+    {% if categories %}
+      <div class="d-flex flex-wrap justify-content-center gap-2 mb-5 fade-in-up">
+        <a href="{% url 'portfolio:project_list' %}" class="btn btn-sm rounded-pill {% if not active_category %}btn-primary{% else %}btn-outline-primary{% endif %}">All</a>
+        {% for category in categories %}
+          <a href="?category={{ category.slug }}" class="btn btn-sm rounded-pill {% if active_category == category.slug %}btn-primary{% else %}btn-outline-primary{% endif %}">{{ category.name }}</a>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="row g-4">
+      {% for project in projects %}
+        <div class="col-md-6 col-lg-4 fade-in-up">
+          {% include "components/card_project.html" with project=project %}
+        </div>
+      {% empty %}
+        <p class="text-muted text-center">Our project portfolio is coming soon — check back shortly.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

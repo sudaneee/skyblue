@@ -1,0 +1,17 @@
+{% comment %}
+Usage: {% include "components/card_product.html" with product=product %}
+{% endcomment %}
+<a href="{{ product.get_absolute_url }}" class="d-block h-100 text-decoration-none">
+  <div class="feature-card h-100">
+    {% if product.logo %}
+      <img src="{{ product.logo.url }}" alt="{{ product.name }}" style="height:56px;max-width:140px;object-fit:contain;" class="mb-3">
+    {% else %}
+      <div class="product-logo-placeholder mb-3">
+        <i class="bi bi-box-seam" aria-hidden="true"></i>
+      </div>
+    {% endif %}
+    <span class="status-badge status-{{ product.status }} mb-2">{{ product.get_status_display }}</span>
+    <h5 class="text-body mt-2">{{ product.name }}</h5>
+    <p class="text-muted mb-0">{{ product.short_description }}</p>
+  </div>
+</a>

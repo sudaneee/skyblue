@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block meta_title %}Contact Us | {{ site_config.company_name }}{% endblock %}
+
+{% block content %}
+<section class="section bg-white">
+  <div class="container">
+    <div class="section-heading mx-auto text-center mb-5 fade-in-up">
+      <span class="eyebrow">Get In Touch</span>
+      <h1>Contact Us</h1>
+      <p class="text-muted">We'd love to hear from you — send us a message and we'll respond as soon as we can.</p>
+    </div>
+
+    <div class="row g-5">
+      <div class="col-lg-7 fade-in-up">
+        <form method="post" novalidate>
+          {% csrf_token %}
+          <div style="position:absolute;left:-9999px;" aria-hidden="true">
+            {{ form.website }}
+          </div>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="{{ form.name.id_for_label }}" class="form-label">Your Name</label>
+              {{ form.name }}
+              {% if form.name.errors %}<div class="text-danger small mt-1">{{ form.name.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-md-6">
+              <label for="{{ form.email.id_for_label }}" class="form-label">Your Email</label>
+              {{ form.email }}
+              {% if form.email.errors %}<div class="text-danger small mt-1">{{ form.email.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-md-6">
+              <label for="{{ form.phone.id_for_label }}" class="form-label">Phone (optional)</label>
+              {{ form.phone }}
+            </div>
+            <div class="col-md-6">
+              <label for="{{ form.subject.id_for_label }}" class="form-label">Subject</label>
+              {{ form.subject }}
+            </div>
+            <div class="col-12">
+              <label for="{{ form.message.id_for_label }}" class="form-label">Your Message</label>
+              {{ form.message }}
+              {% if form.message.errors %}<div class="text-danger small mt-1">{{ form.message.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn btn-primary rounded-pill px-4">Send Message</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="col-lg-5 fade-in-up">
+        <div class="feature-card h-100">
+          <h5 class="mb-3">Our Offices</h5>
+          {% for office in office_locations %}
+            <div class="mb-4">
+              <h6 class="mb-1">{{ office.label }}</h6>
+              <p class="text-muted mb-1">{{ office.address }}{% if office.city %}, {{ office.city }}{% endif %}{% if office.state %}, {{ office.state }}{% endif %}, {{ office.country }}</p>
+              {% if office.phone %}<p class="text-muted small mb-1"><i class="bi bi-telephone me-1" aria-hidden="true"></i>{{ office.phone }}</p>{% endif %}
+              {% if office.email %}<p class="text-muted small mb-0"><i class="bi bi-envelope me-1" aria-hidden="true"></i>{{ office.email }}</p>{% endif %}
+            </div>
+          {% empty %}
+            <p class="text-muted mb-1">{{ site_config.address }}</p>
+          {% endfor %}
+          <hr>
+          <p class="text-muted small mb-1"><i class="bi bi-envelope me-1" aria-hidden="true"></i><a href="mailto:{{ site_config.email }}">{{ site_config.email }}</a></p>
+          {% if site_config.phone %}<p class="text-muted small mb-0"><i class="bi bi-telephone me-1" aria-hidden="true"></i>{{ site_config.phone }}</p>{% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

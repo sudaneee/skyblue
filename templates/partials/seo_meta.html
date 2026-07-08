@@ -1,0 +1,18 @@
+<title>{% block meta_title %}{{ site_config.default_meta_title|default:site_config.company_name }}{% endblock %}</title>
+<meta name="description" content="{% block meta_description %}{{ site_config.default_meta_description }}{% endblock %}">
+{% block meta_keywords %}{% endblock %}
+<link rel="canonical" href="{{ request.build_absolute_uri }}">
+
+<meta property="og:site_name" content="{{ site_config.company_name }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ request.build_absolute_uri }}">
+<meta property="og:title" content="{% block og_title %}{{ site_config.default_meta_title|default:site_config.company_name }}{% endblock %}">
+<meta property="og:description" content="{% block og_description %}{{ site_config.default_meta_description }}{% endblock %}">
+{% block og_image %}{% if site_config.default_og_image %}<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ site_config.default_og_image.url }}">{% endif %}{% endblock %}
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{% block twitter_title %}{{ site_config.default_meta_title|default:site_config.company_name }}{% endblock %}">
+<meta name="twitter:description" content="{% block twitter_description %}{{ site_config.default_meta_description }}{% endblock %}">
+{% block twitter_image %}{% if site_config.default_og_image %}<meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{{ site_config.default_og_image.url }}">{% endif %}{% endblock %}
+
+{% if site_config.favicon %}<link rel="icon" href="{{ site_config.favicon.url }}">{% endif %}

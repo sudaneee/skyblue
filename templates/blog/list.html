@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block meta_title %}Blog | {{ site_config.company_name }}{% endblock %}
+
+{% block content %}
+<section class="section bg-white">
+  <div class="container">
+    <div class="section-heading mx-auto text-center mb-5 fade-in-up">
+      <span class="eyebrow">Insights</span>
+      <h1>Our Blog</h1>
+    </div>
+
+    {% if categories %}
+      <div class="d-flex flex-wrap justify-content-center gap-2 mb-5 fade-in-up">
+        <a href="{% url 'blog:post_list' %}" class="btn btn-sm rounded-pill {% if not active_category %}btn-primary{% else %}btn-outline-primary{% endif %}">All</a>
+        {% for category in categories %}
+          <a href="?category={{ category.slug }}" class="btn btn-sm rounded-pill {% if active_category == category.slug %}btn-primary{% else %}btn-outline-primary{% endif %}">{{ category.name }}</a>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="row g-4">
+      {% for post in page_obj %}
+        <div class="col-md-6 col-lg-4 fade-in-up">
+          {% include "components/card_post.html" with post=post %}
+        </div>
+      {% empty %}
+        <p class="text-muted text-center">No articles published yet — check back soon.</p>
+      {% endfor %}
+    </div>
+
+    {% if page_obj.paginator.num_pages > 1 %}
+      <nav class="mt-5 fade-in-up" aria-label="Blog pagination">
+        <ul class="pagination justify-content-center">
+          {% if page_obj.has_previous %}
+            <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if active_category %}&category={{ active_category }}{% endif %}">Previous</a></li>
+          {% endif %}
+          {% for num in page_obj.paginator.page_range %}
+            <li class="page-item {% if num == page_obj.number %}active{% endif %}">
+              <a class="page-link" href="?page={{ num }}{% if active_category %}&category={{ active_category }}{% endif %}">{{ num }}</a>
+            </li>
+          {% endfor %}
+          {% if page_obj.has_next %}
+            <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}{% if active_category %}&category={{ active_category }}{% endif %}">Next</a></li>
+          {% endif %}
+        </ul>
+      </nav>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% comment %}
+Usage: {% include "components/card_service.html" with service=service %}
+{% endcomment %}
+<a href="{{ service.get_absolute_url }}" class="service-card d-block h-100 text-decoration-none">
+  <div class="feature-card h-100">
+    <div class="feature-icon">
+      <i class="bi {{ service.icon }}" aria-hidden="true"></i>
+    </div>
+    <h5 class="text-body">{{ service.title }}</h5>
+    <p class="text-muted mb-0">{{ service.short_description }}</p>
+  </div>
+</a>
